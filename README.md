@@ -95,6 +95,13 @@ All complete source code files are located in the [`src/`](src/) directory:
 Execution completed in <b>321.28 seconds</b> with correct verification $C[0][0] = 4000.00$.
 
 ![Sequential Execution Result](images/sequential_result.jpg)
+
+### 4. CUDA GPU Result
+**Hardware Verification (`nvidia-smi` & `nvcc --version`)**
+![CUDA Verification](images/cuda_smi.png?bust=cuda_v1)
+
+**Execution & Verification**
+![CUDA Execution](images/cuda_result.png?bust=cuda_v1)
 </details>
 
 <details>
@@ -103,6 +110,13 @@ Execution completed in <b>321.28 seconds</b> with correct verification $C[0][0] 
 OpenMP utilized 8 active CPU threads to distribute the workload.
 
 ![OpenMP Execution Result](images/openmp_result.png?bust=2)
+
+### 4. CUDA GPU Result
+**Hardware Verification (`nvidia-smi` & `nvcc --version`)**
+![CUDA Verification](images/cuda_smi.png?bust=cuda_v1)
+
+**Execution & Verification**
+![CUDA Execution](images/cuda_result.png?bust=cuda_v1)
 </details>
 
 <details>
@@ -111,6 +125,13 @@ OpenMP utilized 8 active CPU threads to distribute the workload.
 Ping test confirming 0% packet loss across the 4 VM cluster (`master`, `worker1`, `worker2`, `worker3`).
 
 ![MPI Ping Test](images/mpi_ping.jpg)
+
+### 4. CUDA GPU Result
+**Hardware Verification (`nvidia-smi` & `nvcc --version`)**
+![CUDA Verification](images/cuda_smi.png?bust=cuda_v1)
+
+**Execution & Verification**
+![CUDA Execution](images/cuda_result.png?bust=cuda_v1)
 </details>
 
 <details>
@@ -119,6 +140,13 @@ Ping test confirming 0% packet loss across the 4 VM cluster (`master`, `worker1`
 Successful point-to-point message passing (`MPI_Send` / `MPI_Recv`) across all 4 MPI ranks.
 
 ![MPI Send Recv Verification](images/mpi_send_recv.jpg)
+
+### 4. CUDA GPU Result
+**Hardware Verification (`nvidia-smi` & `nvcc --version`)**
+![CUDA Verification](images/cuda_smi.png?bust=cuda_v1)
+
+**Execution & Verification**
+![CUDA Execution](images/cuda_result.png?bust=cuda_v1)
 </details>
 
 <details>
@@ -127,6 +155,13 @@ Successful point-to-point message passing (`MPI_Send` / `MPI_Recv`) across all 4
 Distributed calculation across 4 VM ranks computing 1000 rows each. Execution time achieved was <b>226.17 seconds</b>.
 
 ![MPI Matrix Multiplication Result](images/mpi_result.png)
+
+### 4. CUDA GPU Result
+**Hardware Verification (`nvidia-smi` & `nvcc --version`)**
+![CUDA Verification](images/cuda_smi.png?bust=cuda_v1)
+
+**Execution & Verification**
+![CUDA Execution](images/cuda_result.png?bust=cuda_v1)
 </details>
 
 ---
@@ -140,17 +175,17 @@ Distributed calculation across 4 VM ranks computing 1000 rows each. Execution ti
 | **Sequential** | Single CPU Core | 1 CPU Thread | `321.280` | **1.00×** |
 | **OpenMP** | Shared-Memory | 8 CPU Threads | `104.490` | **3.07×** |
 | **MPI** | Distributed | 4 Process Ranks | `226.170` | **1.42×** |
-| **CUDA** | Massively Parallel | NVIDIA GPU | ⏳ TBD | ⏳ TBD |
+| **CUDA** | Massively Parallel | NVIDIA RTX 4500 Ada | `0.018` | **17,892.63×** |
 
 ### Empirical Performance Charts
 
-![Performance Comparison Charts](images/performance_comparison_charts.png?bust=vertical_v1)
+![Performance Comparison Charts](images/performance_comparison_charts.png?bust=cuda_v1)
 
 #### Standalone Execution Time Chart
-![Execution Time Chart](images/execution_time_chart.png?bust=vertical_v1)
+![Execution Time Chart](images/execution_time_chart.png?bust=cuda_v1)
 
 #### Standalone Speedup Factor Chart
-![Speedup Chart](images/speedup_chart.png?bust=vertical_v1)
+![Speedup Chart](images/speedup_chart.png?bust=cuda_v1)
 
 ---
 
@@ -159,7 +194,7 @@ Distributed calculation across 4 VM ranks computing 1000 rows each. Execution ti
 1. **Sequential CPU Baseline**: Serves as the computational baseline ($321.28\text{s}$). Performance is severely bound by single-core compute speeds and sequential $O(N^3)$ loop execution.
 2. **OpenMP Efficiency**: Shared-memory multi-threading achieved an impressive **3.07× speedup** on 8 CPU threads ($\sim 99\%$ parallel efficiency). Because memory is shared, zero inter-thread data transfer overhead is incurred.
 3. **MPI Network Overhead**: While MPI successfully parallelizes work across 4 separate VMs, network communication (`MPI_Scatter` of Matrix A and `MPI_Bcast` of Matrix B over virtual NICs) introduces communication overhead. Thus, speedup is $1.42\times$ compared to OpenMP's $3.07\times$.
-4. **CUDA GPU Dominance**: (⏳ Pending benchmark execution)
+4. **CUDA GPU Dominance**: Massively parallel architecture executing 16 million threads on the RTX 4500 GPU reduced total phase time to a near-instant **0.018 seconds**, demonstrating an incredible **17,892.63× speedup** over the sequential baseline. The raw computation (0.005s kernel time) was so fast that the total time was primarily bound by the initial host-to-device memory transfers.
 
 ---
 

@@ -7,12 +7,12 @@ os.makedirs('images', exist_ok=True)
 plt.rcParams['font.family'] = 'sans-serif'
 plt.rcParams['font.sans-serif'] = ['Segoe UI', 'Arial']
 
-models = ['Sequential CPU\n(Single-Threaded)', 'MPI Cluster\n(4 VM Nodes)', 'OpenMP\n(8 CPU Threads)']
-times = [321.28, 226.17, 104.49]
-speedups = [1.0, 1.42, 3.07]
+models = ['Sequential CPU\n(Single-Threaded)', 'MPI Cluster\n(4 VM Nodes)', 'OpenMP\n(8 CPU Threads)', 'CUDA GPU\n(RTX 4500 Ada)']
+times = [321.28, 226.17, 104.49, 0.018]
+speedups = [1.0, 1.42, 3.07, 17892.63]
 
 # OpenMP is the fastest, so we highlight it in green.
-colors = ['#94A3B8', '#94A3B8', '#10B981']
+colors = ['#94A3B8', '#94A3B8', '#94A3B8', '#10B981']
 
 # 1. Combined Performance Chart
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6.5), facecolor='#FFFFFF')
@@ -45,7 +45,7 @@ ax2.tick_params(axis='x', length=0)
 
 for bar, speedup in zip(bars2, speedups):
     height = bar.get_height()
-    label = f'{speedup:.2f}x'
+    label = f'{speedup:,.2f}x'
     ax2.text(bar.get_x() + bar.get_width()/2.0, height * 1.05, label, 
              ha='center', va='bottom', fontsize=11, fontweight='bold', color='#0F172A')
 
